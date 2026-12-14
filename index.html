@@ -84,7 +84,13 @@ section h2 { font-size: clamp(1.6rem, 4.5vw, 2.2rem); margin-bottom: 20px; }
 .fact strong { overflow-wrap: anywhere; }
 
 .timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-.timeline li { display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding-block: 20px; border-bottom: 1px solid var(--line); }
+.certs { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 18px; margin-bottom: 24px; }
+.cert { margin: 0; min-width: 0; }
+.cert img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); background: #fff; }
+.cert figcaption { font-size: .92rem; line-height: 1.5; }
+.sub { font-size: 1.05rem; margin: 0 0 12px; }
+.note { color: var(--muted); font-size: .85rem; margin: 14px 0 0; }
+.timeline li { display: grid; grid-template-columns: 170px 1fr; gap: 20px; padding-block: 20px; border-bottom: 1px solid var(--line); }
 .timeline li:last-child { border-bottom: 0; }
 .when { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
 .timeline h3 { font-size: 1.2rem; margin-bottom: 2px; }
@@ -128,6 +134,7 @@ footer { padding-block: 32px 40px; color: var(--muted); font-size: .88rem; borde
       <a href="#pendidikan">Pendidikan</a>
       <a href="#proyek">Proyek</a>
       <a href="#pengalaman">Pengalaman</a>
+      <a href="#sertifikat">Sertifikat</a>
       <a href="#keahlian">Keahlian</a>
       <a href="#kontak">Kontak</a>
     </nav>
@@ -221,11 +228,11 @@ footer { padding-block: 32px 40px; color: var(--muted); font-size: .88rem; borde
     <h2>Pengalaman dan pelatihan</h2>
     <ul class="timeline">
       <li>
-        <div class="when">2025</div>
+        <div class="when">1 Juli – 26 September 2025</div>
         <div>
           <h3>Praktik Kerja Lapangan (PKL)</h3>
           <p class="org">Bagian Hukum, Pengadilan Tinggi Bandung</p>
-          <p>Membantu pelaksanaan sumpah advokat dan mengarsipkan surat perkara perdata dan pidana. Memperoleh sertifikat dari Pengadilan Tinggi Bandung.</p>
+          <p>Program magang selama 3 bulan. Membantu pelaksanaan sumpah advokat dan mengarsipkan surat perkara perdata dan pidana. Lulus dengan nilai Baik dan memperoleh sertifikat dari Pengadilan Tinggi Bandung.</p>
           <figure class="pkl-photo">
             <img src="pkl-pengadilan.jpg" alt="Foto bersama kegiatan PKL di depan spanduk Media Pers Pengadilan Tinggi Bandung" loading="lazy">
             <figcaption>Kegiatan PKL di Pengadilan Tinggi Bandung</figcaption>
@@ -233,14 +240,37 @@ footer { padding-block: 32px 40px; color: var(--muted); font-size: .88rem; borde
         </div>
       </li>
       <li>
-        <div class="when">Agustus 2026</div>
+        <div class="when">22 Juli – 12 Agustus 2026</div>
         <div>
           <h3>Pelatihan Office Software Tingkat Lanjut</h3>
           <p class="org">BBPVP Bandung, Kemnaker RI</p>
-          <p>Menyelesaikan pelatihan Office Software tingkat lanjut sebanyak 160 jam dengan materi Microsoft Word, Excel, dan PowerPoint. Memperoleh sertifikat pelatihan Microsoft Office tingkat lanjut.</p>
+          <p>Pelatihan berbasis kompetensi bidang TIK, subkejuruan pengoperasian Software Office tingkat lanjut (Batch 3), sebanyak 160 jam pelatihan. Materi mencakup Microsoft Word, Excel, dan PowerPoint tingkat dasar dan lanjut. Dinyatakan lulus dan memperoleh sertifikat.</p>
         </div>
       </li>
     </ul>
+  </section>
+
+  <section id="sertifikat">
+    <h2>Sertifikat</h2>
+    <div class="certs">
+      <figure class="cert">
+        <img src="sertifikat-pelatihan-office.jpg" alt="Sertifikat pelatihan Software Office tingkat lanjut dari BBPVP Bandung atas nama Rahman Akbar" loading="lazy">
+        <figcaption><strong>Pelatihan Software Office Tingkat Lanjut</strong><br>BBPVP Bandung, Kemnaker RI · 22 Juli – 12 Agustus 2026 · 160 jam · hasil Lulus</figcaption>
+      </figure>
+      <figure class="cert">
+        <img src="sertifikat-pkl-pengadilan.jpg" alt="Sertifikat program pelatihan magang di Pengadilan Tinggi Bandung atas nama Rahman Akbar" loading="lazy">
+        <figcaption><strong>Program Pelatihan Magang</strong><br>Pengadilan Tinggi Bandung · 1 Juli – 26 September 2025 · nilai Baik</figcaption>
+      </figure>
+    </div>
+    <h3 class="sub">Unit kompetensi pelatihan Office</h3>
+    <div class="tags">
+      <span class="tag">Pengolah kata dasar dan lanjut</span>
+      <span class="tag">Lembar kerja dasar dan lanjut</span>
+      <span class="tag">Presentasi dasar dan lanjut</span>
+      <span class="tag">Soft skills</span>
+      <span class="tag">Produktivitas</span>
+    </div>
+    <p class="note">Nomor induk dan tanggal lahir pada sertifikat sengaja ditutup.</p>
   </section>
 
   <section id="keahlian">
