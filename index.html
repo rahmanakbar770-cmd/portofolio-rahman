@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rahman Akbar</title>
+<meta name="description" content="Portofolio pribadi Rahman Akbar, lulusan SMK Rekayasa Perangkat Lunak 2026 dari Bandung. Berisi profil, pendidikan, proyek aplikasi pengaduan sarana sekolah berbasis PHP, pengalaman PKL dan pelatihan, keahlian, serta kontak. Tampilan bersih satu halaman, mirip CV online atau personal website.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap">
+<style>
+body { margin: 0; }
+img { max-width: 100%; }
+/* Layout: satu kolom lebar 960px, hero kiri-rata, bagian bergaya garis waktu dan kartu keahlian. */
+:root {
+  --bg: #f4f7f8;
+  --surface: #ffffff;
+  --fg: #12232b;
+  --muted: #526871;
+  --line: #d6e0e4;
+  --accent: #0b7a75;
+  --accent-fg: #ffffff;
+  --accent-soft: #dff1ef;
+  --font-display: "Bricolage Grotesque", "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-body: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1a20; --surface: #14262e; --fg: #e8f1f3; --muted: #9bb2ba;
+    --line: #25404a; --accent: #4fd1c5; --accent-fg: #07201e; --accent-soft: #123a3a;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1a20; --surface: #14262e; --fg: #e8f1f3; --muted: #9bb2ba;
+  --line: #25404a; --accent: #4fd1c5; --accent-fg: #07201e; --accent-soft: #123a3a;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 16px; line-height: 1.65;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0;
+}
+.wrap { max-width: 960px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; text-wrap: balance; margin: 0; }
+a { color: var(--accent); }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+header.top { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-block: 20px; flex-wrap: wrap; }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 1.1rem; }
+nav { display: flex; gap: 18px; flex-wrap: wrap; font-size: .92rem; }
+nav a { color: var(--muted); text-decoration: none; font-weight: 500; }
+nav a:hover { color: var(--accent); }
+
+.hero { padding-block: 40px 56px; display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 40px; align-items: center; }
+.hero-text { display: grid; gap: 20px; min-width: 0; }
+.avatar { width: 100%; max-width: 280px; height: auto; aspect-ratio: 7 / 9; object-fit: cover; object-position: top; border-radius: 20px; border: 1px solid var(--line); justify-self: end; background: var(--surface); }
+@media (max-width: 720px) {
+  .hero { grid-template-columns: 1fr; gap: 24px; }
+  .avatar { order: -1; width: 150px; justify-self: start; }
+}
+.shots { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; margin: 0 0 18px; }
+.shots figure, .pkl-photo { margin: 0; min-width: 0; }
+.shots img, .pkl-photo img { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); }
+figcaption { color: var(--muted); font-size: .85rem; margin-top: 6px; }
+.pkl-photo { margin-top: 16px; max-width: 520px; }
+.eyebrow { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+.hero h1 { font-size: clamp(2.4rem, 8vw, 4.6rem); font-weight: 800; letter-spacing: -.02em; }
+.hero p.lead { font-size: 1.12rem; color: var(--muted); max-width: 60ch; margin: 0; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 4px 14px; font-size: .85rem; font-weight: 600; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 4px; }
+.btn { display: inline-block; padding: 12px 22px; border-radius: 10px; font-weight: 600; text-decoration: none; border: 1.5px solid var(--accent); }
+.btn.primary { background: var(--accent); color: var(--accent-fg); }
+.btn.ghost { color: var(--accent); background: transparent; }
+
+section { padding-block: 44px; border-top: 1px solid var(--line); }
+section h2 { font-size: clamp(1.6rem, 4.5vw, 2.2rem); margin-bottom: 20px; }
+.about p { max-width: 68ch; margin: 0 0 14px; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; margin-top: 24px; }
+.fact { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+.fact small { display: block; color: var(--muted); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 4px; }
+.fact strong { overflow-wrap: anywhere; }
+
+.timeline { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
+.timeline li { display: grid; grid-template-columns: 130px 1fr; gap: 20px; padding-block: 20px; border-bottom: 1px solid var(--line); }
+.timeline li:last-child { border-bottom: 0; }
+.when { color: var(--accent); font-weight: 600; font-variant-numeric: tabular-nums; }
+.timeline h3 { font-size: 1.2rem; margin-bottom: 2px; }
+.timeline .org { color: var(--muted); margin: 0 0 8px; }
+.timeline p { margin: 0; max-width: 62ch; min-width: 0; }
+
+.skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 22px; min-width: 0; }
+.card h3 { font-size: 1.15rem; margin-bottom: 10px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { border: 1px solid var(--line); border-radius: 8px; padding: 4px 12px; font-size: .9rem; }
+
+.contact-list { display: grid; gap: 12px; max-width: 560px; }
+.contact-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; flex-wrap: wrap; }
+.contact-row div { min-width: 0; }
+.contact-row small { display: block; color: var(--muted); font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; }
+.contact-row span.val { overflow-wrap: anywhere; font-weight: 600; user-select: all; }
+.copy { font: inherit; font-size: .85rem; font-weight: 600; background: var(--accent-soft); color: var(--accent); border: 0; border-radius: 8px; padding: 8px 14px; cursor: pointer; }
+
+.project p { margin: 0 0 12px; max-width: 66ch; }
+.proj-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
+.proj-head h3 { margin: 0; font-size: 1.3rem; }
+.feat { margin: 0 0 16px; padding-left: 20px; display: grid; gap: 6px; max-width: 66ch; }
+footer { padding-block: 32px 40px; color: var(--muted); font-size: .88rem; border-top: 1px solid var(--line); }
+
+@media (max-width: 560px) {
+  .timeline li { grid-template-columns: 1fr; gap: 4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .copy { transition: transform .15s ease; }
+  .btn:hover, .copy:hover { transform: translateY(-1px); }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Rahman Akbar</div>
+    <nav aria-label="Navigasi utama">
+      <a href="#tentang">Tentang</a>
+      <a href="#pendidikan">Pendidikan</a>
+      <a href="#proyek">Proyek</a>
+      <a href="#pengalaman">Pengalaman</a>
+      <a href="#keahlian">Keahlian</a>
+      <a href="#kontak">Kontak</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="hero-text">
+    <div class="eyebrow">Portofolio</div>
+    <h1>Rahman Akbar</h1>
+    <p class="lead">Lulusan SMK jurusan Rekayasa Perangkat Lunak tahun 2026 dari Cibiru, Bandung. Berpengalaman PKL di bagian hukum Pengadilan Tinggi Bandung dan terlatih Office Software tingkat lanjut di BBPVP Bandung.</p>
+    <div class="meta">
+      <span class="chip">Cibiru, Bandung</span>
+      <span class="chip">Lulusan RPL 2026</span>
+      <span class="chip">Mencari pekerjaan</span>
+    </div>
+    <div class="cta">
+      <a class="btn primary" href="#kontak">Hubungi saya</a>
+      <a class="btn ghost" href="#pengalaman">Lihat pengalaman</a>
+    </div>
+    </div>
+    <img class="avatar" src="foto-rahman.jpg" alt="Foto Rahman Akbar mengenakan kemeja putih dan dasi hitam" width="700" height="900">
+  </div>
+
+  <section id="tentang" class="about">
+    <h2>Tentang saya</h2>
+    <p>Saya Rahman Akbar, tinggal di Cibiru, Kota Bandung. Saya lulus tahun 2026 dari SMK Muhammadiyah 2 Cibiru Bandung dengan jurusan Rekayasa Perangkat Lunak (RPL).</p>
+    <p>Pada 2025 saya menjalani praktik kerja lapangan (PKL) di bagian hukum Pengadilan Tinggi Bandung. Pada Agustus 2026 saya menyelesaikan pelatihan Office Software tingkat lanjut selama 160 jam di BBPVP Bandung, Kemnaker RI. Saya menguasai HTML, PHP, Excel, dan Word, dan membangun aplikasi pengaduan sarana sekolah sebagai proyek ujikom. Saat ini saya sedang mencari pekerjaan dan ingin terus menambah penguasaan bahasa pemrograman.</p>
+    <div class="facts">
+      <div class="fact"><small>Domisili</small><strong>Cibiru, Bandung</strong></div>
+      <div class="fact"><small>Pendidikan</small><strong>SMK Muhammadiyah 2 Cibiru Bandung</strong></div>
+      <div class="fact"><small>Jurusan</small><strong>Rekayasa Perangkat Lunak (RPL)</strong></div>
+      <div class="fact"><small>Lulus</small><strong>2026</strong></div>
+    </div>
+  </section>
+
+  <section id="pendidikan">
+    <h2>Pendidikan</h2>
+    <ul class="timeline">
+      <li>
+        <div class="when">Lulus 2026</div>
+        <div>
+          <h3>SMK Muhammadiyah 2 Cibiru Bandung</h3>
+          <p class="org">Jurusan Rekayasa Perangkat Lunak (RPL)</p>
+          <p>Menempuh pendidikan menengah kejuruan di bidang rekayasa perangkat lunak.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="proyek">
+    <h2>Proyek</h2>
+    <div class="card project">
+      <div class="proj-head">
+        <h3>Aplikasi pengaduan sarana sekolah</h3>
+        <span class="chip">Proyek ujikom</span>
+      </div>
+      <p>Aplikasi web tempat siswa menyampaikan aspirasi dan pengaduan tentang sarana sekolah, dan admin menanggapinya. Dibangun dengan PHP dan dijalankan di server lokal.</p>
+      <ul class="feat">
+        <li>Login terpisah untuk admin dan siswa</li>
+        <li>Siswa login memakai NIS, mengirim pengaduan lengkap dengan foto bukti, lalu memantau riwayat dan statusnya</li>
+        <li>Admin melihat data pengaduan, mengubah status (menunggu, diproses, selesai), dan memberi respon</li>
+        <li>Diskusi dua arah antara siswa dan admin pada setiap pengaduan</li>
+        <li>Admin mengelola kategori sarana: tambah, ubah, dan hapus</li>
+        <li>Filter pengaduan berdasarkan tanggal, bulan, kategori, siswa, dan status</li>
+        <li>Dilengkapi laporan proyek berisi flowchart, rancangan basis data (ERD), dan metode pengembangan Waterfall</li>
+      </ul>
+      <div class="shots">
+        <figure>
+          <img src="proyek-dashboard-siswa.jpg" alt="Halaman E-Aspirasi Siswa dengan login NIS dan alur singkat pelaporan" loading="lazy">
+          <figcaption>Halaman utama siswa</figcaption>
+        </figure>
+        <figure>
+          <img src="proyek-pusat-aksi.jpg" alt="Pusat Aksi Siswa: Buat Aspirasi, Status Aspirasi, dan Histori Aspirasi" loading="lazy">
+          <figcaption>Pusat aksi siswa</figcaption>
+        </figure>
+        <figure>
+          <img src="proyek-admin.jpg" alt="Halaman admin Data Pengaduan Siswa dengan filter dan tabel laporan" loading="lazy">
+          <figcaption>Halaman admin: data pengaduan</figcaption>
+        </figure>
+      </div>
+      <div class="tags">
+        <span class="tag">HTML</span>
+        <span class="tag">PHP</span>
+        <span class="tag">CSS</span>
+        <span class="tag">Bootstrap 5</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="pengalaman">
+    <h2>Pengalaman dan pelatihan</h2>
+    <ul class="timeline">
+      <li>
+        <div class="when">2025</div>
+        <div>
+          <h3>Praktik Kerja Lapangan (PKL)</h3>
+          <p class="org">Bagian Hukum, Pengadilan Tinggi Bandung</p>
+          <p>Membantu pelaksanaan sumpah advokat dan mengarsipkan surat perkara perdata dan pidana. Memperoleh sertifikat dari Pengadilan Tinggi Bandung.</p>
+          <figure class="pkl-photo">
+            <img src="pkl-pengadilan.jpg" alt="Foto bersama kegiatan PKL di depan spanduk Media Pers Pengadilan Tinggi Bandung" loading="lazy">
+            <figcaption>Kegiatan PKL di Pengadilan Tinggi Bandung</figcaption>
+          </figure>
+        </div>
+      </li>
+      <li>
+        <div class="when">Agustus 2026</div>
+        <div>
+          <h3>Pelatihan Office Software Tingkat Lanjut</h3>
+          <p class="org">BBPVP Bandung, Kemnaker RI</p>
+          <p>Menyelesaikan pelatihan Office Software tingkat lanjut sebanyak 160 jam dengan materi Microsoft Word, Excel, dan PowerPoint. Memperoleh sertifikat pelatihan Microsoft Office tingkat lanjut.</p>
+        </div>
+      </li>
+    </ul>
+  </section>
+
+  <section id="keahlian">
+    <h2>Keahlian</h2>
+    <div class="skills">
+      <div class="card">
+        <h3>Teknologi</h3>
+        <div class="tags">
+          <span class="tag">Rekayasa Perangkat Lunak</span>
+          <span class="tag">HTML</span>
+          <span class="tag">PHP</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Administrasi perkantoran</h3>
+        <div class="tags">
+          <span class="tag">Office Software tingkat lanjut</span>
+          <span class="tag">Microsoft Word</span>
+          <span class="tag">Microsoft Excel</span>
+          <span class="tag">Microsoft PowerPoint</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Lingkungan kerja</h3>
+        <div class="tags">
+          <span class="tag">Pengarsipan surat perdata dan pidana</span>
+          <span class="tag">Pendampingan sumpah advokat</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Sertifikat</h3>
+        <div class="tags">
+          <span class="tag">Microsoft Office tingkat lanjut</span>
+          <span class="tag">Pengadilan Tinggi Bandung</span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Sedang dikembangkan</h3>
+        <div class="tags">
+          <span class="tag">Bahasa pemrograman tambahan</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontak">
+    <h2>Kontak</h2>
+    <div class="contact-list">
+      <div class="contact-row">
+        <div><small>Telepon / WhatsApp</small><span class="val" id="phone">081313404249</span></div>
+        <button class="copy" type="button" data-target="phone">Salin</button>
+      </div>
+      <div class="contact-row">
+        <div><small>Email</small><span class="val" id="email">rahman.akbar770@gmail.com</span></div>
+        <button class="copy" type="button" data-target="email">Salin</button>
+      </div>
+      <div class="contact-row">
+        <div><small>Lokasi</small><span class="val">Cibiru, Bandung</span></div>
+        <a class="btn ghost" style="padding:8px 14px" href="https://wa.me/6281313404249" target="_blank" rel="noopener">Buka WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>© 2026 Rahman Akbar · Cibiru, Bandung</footer>
+</div>
+
+<script>
+document.querySelectorAll('.copy').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var el = document.getElementById(btn.dataset.target);
+    var text = el.textContent.trim();
+    var done = function () { btn.textContent = 'Tersalin'; setTimeout(function () { btn.textContent = 'Salin'; }, 1600); };
+    var fallback = function () {
+      var r = document.createRange(); r.selectNodeContents(el);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Terpilih';
+      setTimeout(function () { btn.textContent = 'Salin'; }, 1600);
+    };
+    try {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } catch (e) { fallback(); }
+  });
+});
+</script>
+
+</body>
+</html>
